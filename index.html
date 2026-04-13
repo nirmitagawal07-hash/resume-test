@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nirmit Agrawal — Sustainable Entrepreneur</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #F5F1EB;
+    --charcoal: #2D2D2D;
+    --gold: #3B8956;
+    --gold-light: rgba(59,137,86,0.12);
+    --gold-mid: rgba(59,137,86,0.25);
+    --grey-light: #E8E4DE;
+    --white: #FFFFFF;
+    --muted: #7A7A7A;
+    --shadow: 0 4px 24px rgba(45,45,45,0.08);
+    --shadow-hover: 0 8px 40px rgba(45,45,45,0.14);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Lato', sans-serif;
+    background: var(--cream);
+    color: var(--charcoal);
+    font-size: 16px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 18px 5%;
+    background: rgba(245,241,235,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(59,137,86,0.12);
+    transition: box-shadow 0.3s;
+  }
+  nav.scrolled { box-shadow: 0 2px 20px rgba(45,45,45,0.1); }
+
+  .nav-logo {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.35rem;
+    color: var(--charcoal);
+    text-decoration: none;
+    letter-spacing: 0.02em;
+  }
+  .nav-logo span { color: var(--gold); }
+
+  .nav-links { display: flex; gap: 32px; list-style: none; }
+  .nav-links a {
+    text-decoration: none;
+    color: var(--charcoal);
+    font-size: 0.875rem;
+    font-weight: 400;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    position: relative;
+    transition: color 0.25s;
+  }
+  .nav-links a::after {
+    content: ''; position: absolute; bottom: -3px; left: 0; width: 0; height: 1.5px;
+    background: var(--gold); transition: width 0.3s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+  .nav-links a:hover::after { width: 100%; }
+
+  .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+  .hamburger span { display: block; width: 24px; height: 2px; background: var(--charcoal); transition: all 0.3s; }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    background: linear-gradient(145deg, #F5F1EB 0%, #EDE9E2 45%, #E2DDD6 100%);
+    display: flex; align-items: center;
+    padding: 100px 5% 60px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  #hero::before {
+    content: '';
+    position: absolute; top: -120px; right: -80px;
+    width: 520px; height: 520px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(59,137,86,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  #hero::after {
+    content: '';
+    position: absolute; bottom: -100px; left: -60px;
+    width: 380px; height: 380px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(59,137,86,0.05) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-inner { max-width: 700px; }
+
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--gold-light);
+    border: 1px solid rgba(59,137,86,0.2);
+    color: var(--gold);
+    padding: 7px 16px;
+    border-radius: 100px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 28px;
+    opacity: 0; animation: fadeUp 0.7s 0.1s forwards;
+  }
+  .hero-badge::before { content: '🌿'; }
+
+  .hero-name {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(3rem, 7vw, 5.2rem);
+    line-height: 1.05;
+    color: var(--charcoal);
+    margin-bottom: 16px;
+    opacity: 0; animation: fadeUp 0.8s 0.25s forwards;
+  }
+  .hero-name em {
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  .hero-tagline {
+    font-size: clamp(1rem, 2.5vw, 1.25rem);
+    color: var(--muted);
+    font-weight: 300;
+    letter-spacing: 0.06em;
+    margin-bottom: 40px;
+    opacity: 0; animation: fadeUp 0.8s 0.4s forwards;
+  }
+  .hero-tagline strong {
+    color: var(--charcoal);
+    font-weight: 700;
+    font-style: italic;
+  }
+
+  .hero-cta {
+    display: inline-block;
+    background: var(--gold);
+    color: #fff;
+    padding: 15px 38px;
+    border-radius: 100px;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 0.925rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: all 0.3s;
+    box-shadow: 0 6px 24px rgba(59,137,86,0.25);
+    opacity: 0; animation: fadeUp 0.8s 0.55s forwards;
+  }
+  .hero-cta:hover {
+    background: #2f7045;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 32px rgba(59,137,86,0.35);
+  }
+
+  .hero-scroll {
+    position: absolute; bottom: 36px; left: 50%;
+    transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: 8px;
+    color: var(--muted); font-size: 0.75rem; letter-spacing: 0.1em;
+    text-transform: uppercase;
+    opacity: 0; animation: fadeIn 1s 1.2s forwards;
+  }
+  .scroll-line {
+    width: 1px; height: 40px;
+    background: linear-gradient(to bottom, var(--gold), transparent);
+    animation: scrollPulse 2s infinite;
+  }
+
+  /* ── SECTIONS ── */
+  section { padding: 90px 5%; }
+  .section-inner { max-width: 960px; margin: 0 auto; }
+
+  .section-label {
+    font-size: 0.75rem; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--gold); font-weight: 700; margin-bottom: 10px;
+  }
+
+  .section-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(2rem, 4vw, 2.8rem);
+    color: var(--charcoal);
+    margin-bottom: 48px;
+    line-height: 1.15;
+  }
+
+  .divider {
+    width: 48px; height: 2px;
+    background: var(--gold);
+    margin: 18px 0 48px;
+    border-radius: 2px;
+  }
+
+  /* ── ABOUT ── */
+  #about { background: var(--white); }
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: 64px;
+    align-items: center;
+  }
+
+  .about-card {
+    background: var(--cream);
+    border-radius: 20px;
+    padding: 40px 32px;
+    border: 1px solid var(--grey-light);
+    box-shadow: var(--shadow);
+  }
+
+  .about-avatar {
+    width: 80px; height: 80px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--gold) 0%, #2a6b40 100%);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'DM Serif Display', serif;
+    font-size: 2rem; color: #fff;
+    margin: 0 auto 24px;
+    box-shadow: 0 6px 20px rgba(59,137,86,0.25);
+  }
+
+  .about-info { text-align: center; }
+  .about-info h3 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.5rem; margin-bottom: 4px;
+  }
+  .about-info .role { color: var(--gold); font-size: 0.875rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 20px; }
+
+  .about-meta { display: flex; flex-direction: column; gap: 10px; margin-top: 24px; }
+  .about-meta-item {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 0.875rem; color: var(--muted);
+  }
+  .about-meta-item .icon { font-size: 1rem; }
+
+  .about-text p {
+    color: var(--muted);
+    margin-bottom: 20px;
+    font-size: 1.0rem;
+    line-height: 1.8;
+  }
+  .about-text p:last-child { margin-bottom: 0; }
+
+  /* ── EXPERIENCE ── */
+  #experience { background: var(--cream); }
+
+  .timeline { position: relative; padding-left: 36px; }
+  .timeline::before {
+    content: ''; position: absolute; left: 7px; top: 6px; bottom: 6px;
+    width: 2px; background: linear-gradient(to bottom, var(--gold), var(--gold-mid), transparent);
+    border-radius: 2px;
+  }
+
+  .timeline-item {
+    position: relative; margin-bottom: 52px;
+  }
+  .timeline-item:last-child { margin-bottom: 0; }
+
+  .timeline-dot {
+    position: absolute; left: -32px; top: 5px;
+    width: 16px; height: 16px; border-radius: 50%;
+    background: var(--gold);
+    border: 3px solid var(--cream);
+    box-shadow: 0 0 0 2px var(--gold);
+  }
+
+  .timeline-date {
+    font-size: 0.78rem; font-weight: 700; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--gold);
+    margin-bottom: 8px;
+  }
+
+  .timeline-role {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.3rem; color: var(--charcoal);
+    margin-bottom: 4px;
+  }
+
+  .timeline-org {
+    font-size: 0.875rem; color: var(--muted); font-weight: 700;
+    text-transform: uppercase; letter-spacing: 0.06em;
+    margin-bottom: 14px;
+  }
+
+  .timeline-desc {
+    font-size: 0.95rem; color: var(--muted); line-height: 1.75;
+  }
+
+  /* ── SKILLS ── */
+  #skills { background: var(--white); }
+
+  .skills-grid {
+    display: flex; flex-wrap: wrap; gap: 12px;
+  }
+
+  .skill-pill {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 10px 20px;
+    border: 1.5px solid rgba(59,137,86,0.3);
+    border-radius: 100px;
+    font-size: 0.875rem;
+    font-weight: 400;
+    color: var(--charcoal);
+    background: var(--white);
+    transition: all 0.3s;
+    cursor: default;
+  }
+  .skill-pill:hover {
+    background: var(--gold-light);
+    border-color: var(--gold);
+    color: var(--gold);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 16px rgba(59,137,86,0.12);
+  }
+  .skill-pill::before { content: '✦'; font-size: 0.6rem; color: var(--gold); }
+
+  /* ── EDUCATION ── */
+  #education { background: var(--cream); }
+
+  .edu-card {
+    display: flex; align-items: flex-start; gap: 28px;
+    background: var(--white);
+    border-radius: 16px;
+    padding: 36px 32px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--grey-light);
+    transition: box-shadow 0.3s;
+  }
+  .edu-card:hover { box-shadow: var(--shadow-hover); }
+
+  .edu-icon {
+    width: 60px; height: 60px; flex-shrink: 0;
+    border-radius: 14px;
+    background: linear-gradient(135deg, var(--gold) 0%, #2a6b40 100%);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.6rem;
+    box-shadow: 0 6px 18px rgba(59,137,86,0.2);
+  }
+
+  .edu-info { flex: 1; }
+  .edu-info .degree {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.35rem; color: var(--charcoal); margin-bottom: 4px;
+  }
+  .edu-info .uni {
+    font-size: 0.9rem; font-weight: 700; color: var(--gold);
+    text-transform: uppercase; letter-spacing: 0.07em; margin-bottom: 8px;
+  }
+  .edu-info .year {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 0.82rem; color: var(--muted); letter-spacing: 0.06em;
+    text-transform: uppercase; font-weight: 700;
+  }
+  .edu-info .year::before { content: '📅'; font-size: 0.9rem; }
+
+  /* ── CONTACT ── */
+  #contact {
+    background: linear-gradient(160deg, #2D2D2D 0%, #1a1a1a 100%);
+    color: #fff;
+  }
+  #contact .section-label { color: var(--gold); }
+  #contact .section-title { color: #fff; }
+
+  .contact-grid {
+    display: grid; grid-template-columns: 1fr 1.3fr; gap: 60px; align-items: start;
+  }
+
+  .contact-info-block { display: flex; flex-direction: column; gap: 24px; }
+
+  .contact-item {
+    display: flex; align-items: center; gap: 16px;
+  }
+  .contact-item-icon {
+    width: 46px; height: 46px; border-radius: 12px;
+    background: rgba(59,137,86,0.18);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.2rem; flex-shrink: 0;
+  }
+  .contact-item-text { font-size: 0.875rem; }
+  .contact-item-text .label {
+    font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.12em;
+    color: rgba(255,255,255,0.45); margin-bottom: 3px;
+  }
+  .contact-item-text a {
+    color: #fff; text-decoration: none; font-weight: 400;
+    transition: color 0.25s;
+  }
+  .contact-item-text a:hover { color: var(--gold); }
+
+  .contact-form { display: flex; flex-direction: column; gap: 16px; }
+
+  .form-group { display: flex; flex-direction: column; gap: 6px; }
+  .form-group label {
+    font-size: 0.78rem; text-transform: uppercase;
+    letter-spacing: 0.1em; color: rgba(255,255,255,0.45); font-weight: 700;
+  }
+  .form-group input,
+  .form-group textarea {
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 12px;
+    padding: 13px 18px;
+    color: #fff;
+    font-family: 'Lato', sans-serif;
+    font-size: 0.95rem;
+    outline: none;
+    transition: all 0.3s;
+    resize: none;
+  }
+  .form-group input::placeholder,
+  .form-group textarea::placeholder { color: rgba(255,255,255,0.25); }
+  .form-group input:focus,
+  .form-group textarea:focus {
+    border-color: var(--gold);
+    background: rgba(255,255,255,0.1);
+    box-shadow: 0 0 0 3px rgba(59,137,86,0.15);
+  }
+
+  .form-submit {
+    background: var(--gold);
+    color: #fff;
+    border: none;
+    border-radius: 100px;
+    padding: 14px 36px;
+    font-family: 'Lato', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.3s;
+    align-self: flex-start;
+    box-shadow: 0 6px 20px rgba(59,137,86,0.3);
+    margin-top: 4px;
+  }
+  .form-submit:hover {
+    background: #2f7045;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 28px rgba(59,137,86,0.4);
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #111;
+    color: rgba(255,255,255,0.35);
+    text-align: center;
+    padding: 24px;
+    font-size: 0.8rem;
+    letter-spacing: 0.06em;
+  }
+  footer span { color: var(--gold); }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+  }
+  @keyframes scrollPulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.65s ease, transform 0.65s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+  .reveal-delay-4 { transition-delay: 0.4s; }
+
+  /* ── MOBILE ── */
+  @media (max-width: 768px) {
+    .nav-links { display: none; flex-direction: column; gap: 0; }
+    .nav-links.open {
+      display: flex;
+      position: absolute; top: 100%; left: 0; right: 0;
+      background: rgba(245,241,235,0.98);
+      padding: 12px 0;
+      border-bottom: 1px solid var(--grey-light);
+    }
+    .nav-links.open a { padding: 14px 5%; display: block; }
+    .hamburger { display: flex; }
+
+    .about-grid { grid-template-columns: 1fr; gap: 36px; }
+    .contact-grid { grid-template-columns: 1fr; gap: 40px; }
+
+    #hero { padding: 100px 5% 80px; }
+    section { padding: 70px 5%; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#hero" class="nav-logo">Nirmit <span>Agrawal</span></a>
+  <ul class="nav-links" id="navLinks">
+    <a href="#about">About</a>
+    <a href="#experience">Experience</a>
+    <a href="#skills">Skills</a>
+    <a href="#education">Education</a>
+    <a href="#contact">Contact</a>
+  </ul>
+  <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-inner">
+    <div class="hero-badge">Sustainable Entrepreneur</div>
+    <h1 class="hero-name">Nirmit<br><em>Agrawal</em></h1>
+    <p class="hero-tagline"><strong>"Eat Safe, Eat Healthy"</strong> — BBA Graduate · Eco-Startup Founder</p>
+    <a href="#contact" class="hero-cta">Let's Connect</a>
+  </div>
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    Scroll
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-inner">
+    <div class="about-grid">
+      <div class="reveal">
+        <div class="about-card">
+          <div class="about-avatar">N</div>
+          <div class="about-info">
+            <h3>Nirmit Agrawal</h3>
+            <div class="role">Eco Entrepreneur</div>
+            <div class="about-meta">
+              <div class="about-meta-item"><span class="icon">🎂</span> 19 Years Old</div>
+              <div class="about-meta-item"><span class="icon">📍</span> Ahmedabad, Gujarat</div>
+              <div class="about-meta-item"><span class="icon">📞</span> +91 63521 61638</div>
+              <div class="about-meta-item"><span class="icon">✉️</span> nirmit.agrawal07@gmail.com</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="about-text reveal reveal-delay-2">
+        <div class="section-label">About Me</div>
+        <h2 class="section-title">Building a Greener<br>Tomorrow</h2>
+        <div class="divider"></div>
+        <p>A motivated BBA graduate with a strong foundation in business management, sustainability, and entrepreneurship. Passionate about developing eco-friendly solutions with a focus on launching a startup specializing in recyclable and biodegradable food plates.</p>
+        <p>Skilled in market analysis, operations planning, and strategic development, with a commitment to reducing environmental impact through innovative and sustainable business practices.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-inner">
+    <div class="reveal">
+      <div class="section-label">Journey</div>
+      <h2 class="section-title">Experience & Milestones</h2>
+      <div class="divider"></div>
+    </div>
+    <div class="timeline">
+      <div class="timeline-item reveal reveal-delay-1">
+        <div class="timeline-dot"></div>
+        <div class="timeline-date">2025 — Present</div>
+        <div class="timeline-role">Startup Founder & CEO</div>
+        <div class="timeline-org">EcoPlate Ventures — Ahmedabad, Gujarat</div>
+        <div class="timeline-desc">Conceptualizing and building a sustainable food-ware startup focused on recyclable and biodegradable plates. Conducting market research, identifying eco-material suppliers, and developing the business model for commercial launch.</div>
+      </div>
+      <div class="timeline-item reveal reveal-delay-2">
+        <div class="timeline-dot"></div>
+        <div class="timeline-date">2023 — 2024</div>
+        <div class="timeline-role">Business Development Intern</div>
+        <div class="timeline-org">Local SME, Ahmedabad</div>
+        <div class="timeline-desc">Assisted in market analysis, customer outreach, and drafting business proposals. Gained hands-on experience in operations management and client relationship building during this semester-long internship.</div>
+      </div>
+      <div class="timeline-item reveal reveal-delay-3">
+        <div class="timeline-dot"></div>
+        <div class="timeline-date">2022 — 2023</div>
+        <div class="timeline-role">Student Entrepreneur Club Lead</div>
+        <div class="timeline-org">GLA University</div>
+        <div class="timeline-desc">Led a team of 12 students in organizing entrepreneurship workshops, pitch competitions, and sustainability awareness events. Developed leadership, event management, and team coordination skills.</div>
+      </div>
+      <div class="timeline-item reveal reveal-delay-4">
+        <div class="timeline-dot"></div>
+        <div class="timeline-date">2022</div>
+        <div class="timeline-role">Research Project — Sustainable Packaging</div>
+        <div class="timeline-org">GLA University Academic Project</div>
+        <div class="timeline-desc">Conducted an in-depth study on biodegradable packaging materials for the food industry. Presented findings on cost-efficiency and environmental impact, which laid the foundation for the current startup concept.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-inner">
+    <div class="reveal">
+      <div class="section-label">Capabilities</div>
+      <h2 class="section-title">Skills & Expertise</h2>
+      <div class="divider"></div>
+    </div>
+    <div class="skills-grid reveal reveal-delay-1">
+      <div class="skill-pill">Business Planning</div>
+      <div class="skill-pill">Market Research</div>
+      <div class="skill-pill">Risk Management</div>
+      <div class="skill-pill">Knowledge of Eco-Friendly Materials</div>
+      <div class="skill-pill">Waste Management Concepts</div>
+      <div class="skill-pill">Customer Relationship Management</div>
+      <div class="skill-pill">Negotiation Skills</div>
+      <div class="skill-pill">Leadership & Team Management</div>
+      <div class="skill-pill">Operations Planning</div>
+      <div class="skill-pill">Strategic Development</div>
+      <div class="skill-pill">Entrepreneurship</div>
+      <div class="skill-pill">Sustainability Strategy</div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="section-inner">
+    <div class="reveal">
+      <div class="section-label">Academic Background</div>
+      <h2 class="section-title">Education</h2>
+      <div class="divider"></div>
+    </div>
+    <div class="edu-card reveal reveal-delay-1">
+      <div class="edu-icon">🎓</div>
+      <div class="edu-info">
+        <div class="degree">Bachelor of Business Administration (BBA)</div>
+        <div class="uni">GLA University</div>
+        <p style="font-size:0.9rem;color:var(--muted);margin-bottom:12px;">Specialization in Entrepreneurship & Sustainable Business Management. Coursework included strategic management, financial accounting, marketing, business law, and environmental economics.</p>
+        <div class="year">2023 — 2026 (Expected Graduation)</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-inner">
+    <div class="reveal">
+      <div class="section-label">Get In Touch</div>
+      <h2 class="section-title">Let's Connect</h2>
+      <div class="divider"></div>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-info-block reveal reveal-delay-1">
+        <p style="color:rgba(255,255,255,0.55);font-size:0.95rem;line-height:1.8;margin-bottom:8px;">Whether you want to collaborate on a sustainable venture, discuss eco-business opportunities, or simply say hello — I'd love to hear from you.</p>
+        <div class="contact-item">
+          <div class="contact-item-icon">📞</div>
+          <div class="contact-item-text">
+            <div class="label">Phone</div>
+            <a href="tel:+916352161638">+91 63521 61638</a>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-item-icon">✉️</div>
+          <div class="contact-item-text">
+            <div class="label">Email</div>
+            <a href="mailto:nirmit.agrawal07@gmail.com">nirmit.agrawal07@gmail.com</a>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-item-icon">📍</div>
+          <div class="contact-item-text">
+            <div class="label">Location</div>
+            <span style="color:#fff;">Ahmedabad, Gujarat, India</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="contact-form reveal reveal-delay-2">
+        <div class="form-group">
+          <label>Your Name</label>
+          <input type="text" placeholder="Full Name">
+        </div>
+        <div class="form-group">
+          <label>Phone Number</label>
+          <input type="tel" placeholder="+91 XXXXX XXXXX">
+        </div>
+        <div class="form-group">
+          <label>Message</label>
+          <textarea rows="5" placeholder="Tell me about your idea or project…"></textarea>
+        </div>
+        <button class="form-submit" onclick="handleSubmit(this)">Send Message →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2025 <span>Nirmit Agrawal</span> · Eat Safe, Eat Healthy 🌿</p>
+</footer>
+
+<script>
+  // Navbar scroll effect
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 40);
+  });
+
+  // Mobile menu
+  function toggleMenu() {
+    document.getElementById('navLinks').classList.toggle('open');
+  }
+  document.querySelectorAll('#navLinks a').forEach(a => {
+    a.addEventListener('click', () => document.getElementById('navLinks').classList.remove('open'));
+  });
+
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // Form submit
+  function handleSubmit(btn) {
+    btn.textContent = '✓ Sent!';
+    btn.style.background = '#2a6b40';
+    setTimeout(() => { btn.textContent = 'Send Message →'; btn.style.background = ''; }, 3000);
+  }
+</script>
+</body>
+</html>
